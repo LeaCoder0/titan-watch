@@ -1,0 +1,46 @@
+# dependencies / build output
+node_modules/
+dist/
+build/
+target/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+.gradle/
+.kotlin/
+*.class
+
+# credentials — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+access_token.json
+refresh_token.json
+
+# heavy binaries
+*.apk
+*.aab
+*.mkv
+*.mp4
+*.so
+*.dex
+
+# editor / tool state
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# watch faces hold their makers' artwork — keep them out of the repo
+*.bin
+*.unpacked/
+captures/
+watchfaces/designer.html
+watchfaces/dial-studio.local/

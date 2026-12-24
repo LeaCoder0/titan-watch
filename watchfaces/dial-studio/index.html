@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial Studio — starter layout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>Dial Studio</b><span>Titan · 466 × 466</span></div>
+  <label class="btn">Background<input id="bgfile" type="file" accept="image/*" hidden></label>
+  <label class="btn">Load dial.json<input id="djfile" type="file" accept=".json,application/json" hidden></label>
+  <label class="btn" title="Open a Titan face .bin — unpacks it, loads its layout + background, and makes it the export base">Load face .bin<input id="binfile" type="file" accept=".bin" hidden></label>
+  <button id="reset">Reset layout</button>
+  <label class="toggle"><input id="grid" type="checkbox"> Grid</label>
+  <label class="toggle"><input id="snap" type="checkbox" checked> Snap 2px</label>
+  <span class="spacer"></span>
+  <span class="readout mono" id="readout">select a widget</span>
+  <button id="expbg">Export background</button>
+  <button id="export">Export dial.json</button>
+  <button class="primary" id="expface">Export face .bin</button>
+  <button id="theme" title="Toggle theme">◑</button>
+</header>
+
+<div class="wrap">
+  <div class="stage">
+    <div class="watchwrap"><div class="watch" id="watch">
+      <canvas id="face" width="466" height="466"></canvas>
+      <div class="grid"></div><div class="cross"></div>
+    </div></div>
+    <div class="imgbar">
+      <span class="grp" id="themebar"></span>
+      <label class="toggle"><input id="bgmode" type="checkbox"> Move background</label>
+      <span class="grp">Zoom <input id="zoom" type="range" min="0.3" max="3" step="0.01" value="1"><b id="zoomv">1.0×</b></span>
+      <span class="grp">Dim <input id="dim" type="range" min="0" max="0.85" step="0.01" value="0"><b id="dimv">0%</b></span>
+      <button id="fitbg">Recenter</button>
+    </div>
+  </div>
+  <aside class="side">
+    <h3>Widgets <span class="readout" id="count"></span></h3>
+    <div class="list" id="list"></div>
+    <div class="props" id="props"><div class="none">Click a widget on the face to edit its position, size and color.</div></div>
+    <div class="hint">
+      Drag to move · corner to resize · <kbd>↑↓←→</kbd> nudge (<kbd>Shift</kbd> 10) · <kbd>Del</kbd> hide.<br>
+      <b>Move background</b> on → drag the face to pan the image; use Zoom / Dim to fit it. To build an installable face, first use <b>Load face .bin</b>: its fonts and icons are reused, only the layout and background change.
+    </div>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

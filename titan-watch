@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# titan-watch launcher — uses the project venv
+DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"  # resolve symlink
+exec env PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}" "$DIR/.venv/bin/python" -m titan_watch "$@"
