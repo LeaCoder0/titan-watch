@@ -209,9 +209,4 @@ def read_battery(seq: int = 0x7e) -> dict:
     reply = request(F.CMD_DEVICE_INFO, b"", seq=seq)
     if reply["cmd"] != F.CMD_DEVICE_INFO:
         raise RuntimeError(f"unexpected reply cmd {reply['cmd_hex']}")
-    fields = reply["fields"]
-    return {
-        "battery_pct": fields.get(21, [None])[0],
-        "charge_status": fields.get(22, [None])[0],
-        "chip": (fields.get(18, [b""])[0] or b"").decode("latin1") or None,
-    }
+    return F.battery_from_fields(reply["fields"])

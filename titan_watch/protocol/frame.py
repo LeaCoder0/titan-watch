@@ -24,7 +24,7 @@ DIR_RX = 0x00
 HEADER_LEN = 11
 
 # Known wire command ids (creek protocol).
-CMD_DEVICE_INFO = 0x0001   # carries battery (field 21) + charge status (field 22)
+CMD_DEVICE_INFO = 0x0001   # carries battery + charge status (field 11)
 
 
 def crc16_ccitt_false(data: bytes) -> int:
@@ -119,13 +119,23 @@ def _varint(buf: bytes, i: int):
 
 
 def decode_battery(rx_frame: bytes) -> dict:
-    """From a device-info (0x0001) response, extract battery % + charge status."""
+    """From a device-info (0x0001) response, extract battery % + charge status.
+
+    deviceinfo.proto: field 11 = batt_info {1 voltage mV, 2 status, 3 batt_level %};
+    field 21 is device_color, not battery.
+    """
     p = parse_frame(rx_frame)
     if p["cmd"] != CMD_DEVICE_INFO:
         raise ValueError(f"not a device-info response: {p['cmd_hex']}")
-    f = p["fields"]
+    return battery_from_fields(p["fields"])
+
+
+def battery_from_fields(f: dict) -> dict:
+    """Battery fields of a parsed device-info payload (see decode_battery)."""
+    batt = parse_protobuf(f.get(11, [b""])[0] or b"")
     return {
-        "battery_pct": f.get(21, [None])[0],     # verified: field 21 varint = 0..100
-        "charge_status": f.get(22, [None])[0],   # field 22 varint (enum)
+        "battery_pct": batt.get(3, [None])[0],
+        "charge_status": batt.get(2, [0])[0],    # Batt_status: 0 normal, 1 charging, 2 full, 3 low
+        "millivolts": batt.get(1, [None])[0],
         "chip": (f.get(18, [b""])[0] or b"").decode("latin1") or None,
     }

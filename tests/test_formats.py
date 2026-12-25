@@ -30,10 +30,11 @@ class Frames(unittest.TestCase):
         self.assertEqual(f.hex(), "c1010101" "0001" "0b00" "000000" "0000")
 
     def test_battery_reply(self):
-        body = bytes.fromhex("c1810001" "0001" "0f00" "000000" "a80141b00102")
+        # batt_info {4086 mV, charging, 71%}, then device_color = 65, which is not the battery
+        body = bytes.fromhex("c1810001" "0001" "0f00" "000000" "5a0708f61f10011847" "a80141")
         body = body[:6] + len(body).to_bytes(2, "little") + body[8:]
         got = frame.decode_battery(body + frame.crc16_ccitt_false(body).to_bytes(2, "little"))
-        self.assertEqual((got["battery_pct"], got["charge_status"]), (65, 2))
+        self.assertEqual((got["battery_pct"], got["charge_status"], got["millivolts"]), (71, 1, 4086))
 
 
 class Faces(unittest.TestCase):
